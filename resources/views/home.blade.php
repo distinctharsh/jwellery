@@ -11,22 +11,22 @@
     <meta name="author" content="themesflat.com">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <meta name="description"
-        content="Harsh Jwellery Shop - A modern and elegant Jewelry Ecommerce HTML Template, perfect for online stores selling rings, necklaces, watches, and other accessories. SEO-optimized, fast-loading">
+        content="Jwellery Shop - A modern and elegant Jewelry Ecommerce HTML Template, perfect for online stores selling rings, necklaces, watches, and other accessories. SEO-optimized, fast-loading">
     <base href="{{ asset('/') }}">
 
     <!-- font -->
-    <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="icon/icomoon/style.css">
+    <link rel="stylesheet" href="{{ asset('fonts/fonts.css') }}">
+    <link rel="stylesheet" href="{{ asset('icon/icomoon/style.css') }}">
     <!-- css -->
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/swiper-bundle.min.css">
-    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/swiper-bundle.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/animate.css') }}">
     <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-    <link rel="stylesheet" type="text/css" href="css/styles.css">
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/styles.css') }}">
 
     <!-- Favicon and Touch Icons  -->
-    <link rel="shortcut icon" href="images/logo/short-logo.svg">
-    <link rel="apple-touch-icon-precomposed" href="images/logo/short-logo.svg">
+    <link rel="shortcut icon" href="{{ asset('images/logo/short-logo.svg') }}">
+    <link rel="apple-touch-icon-precomposed" href="{{ asset('images/logo/short-logo.svg') }}">
 
 </head>
 
@@ -115,8 +115,41 @@
         <!-- /Top Bar -->
         <!-- Header -->
         <header class="tf-header header-absolute-2 type-2">
+              @if($categories->isNotEmpty())
+            <!-- Category Strip -->
+            <section class="cat-strip py-2">
+                <style>
+                .cat-strip { border-bottom: 1px solid rgba(0,0,0,0.06); background:#fff; }
+                .cat-strip .cat-item { text-align:center; width:auto; }
+                .cat-strip .cat-circle { width:78px; height:78px; border-radius:50%; padding:3px; border:2px solid #f3a6b8; display:inline-flex; align-items:center; justify-content:center; overflow:hidden; background:#fff; }
+                .cat-strip .cat-circle img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
+                .cat-strip .cat-name { margin-top:6px; font-size:12px; line-height:1.2; color:#333; white-space:nowrap; }
+                @media (min-width: 992px) { .cat-strip .cat-circle{ width:86px; height:86px; } .cat-strip .cat-name{ font-size:13px; } }
+            
+                /* nav link gold color inside header */
+                .tf-header .box-navigation .item-link{ color:#d4a95f !important; }
+                .tf-header .box-navigation .menu-item.active > .item-link,
+                .tf-header .box-navigation .item-link:hover{ color:#c0924a !important; }
+                .tf-header .box-navigation .item-link i{ color: currentColor; }</style>
+                <div class="container">
+                    <div dir="ltr" class="swiper tf-swiper" data-preview="10" data-tablet="7" data-mobile="5" data-mobile-sm="4" data-space="14" data-pagination="0">
+                    <div class="swiper-wrapper">
+                        @foreach($categories as $category)
+                        <a class="swiper-slide cat-item" href="{{ $category->link_url ?? '#' }}">
+                            <div class="cat-circle">
+                                <img src="{{ $category->image_path }}" alt="{{ $category->label }}">
+                            </div>
+                            <div class="cat-name">{{ $category->label }}</div>
+                        </a>
+                        @endforeach
+                    </div>
+                    </div>
+                </div>
+            </section>
+            <!-- /Category Strip -->
+            @endif
             <div class="container-3">
-                <div class="row align-items-center">
+                <div class="row align-items-center" style="background: #000;">
                     <div class="col-md-4 col-3 d-xl-none">
                         <a href="#mobileMenu" data-bs-toggle="offcanvas" class="btn-mobile-menu">
                             <span></span>
@@ -126,226 +159,35 @@
                         <nav class="box-navigation">
                             <ul class="box-nav-menu justify-content-start">
                                 <li class="menu-item active">
-                                    <a href="javascript:void(0)" class="item-link">Home<i class="icon icon-arrow-angle-down"></i></a>
-                                    <div class="sub-menu mega-home start-0">
-                                        <ul class="row-demo">
-
-                                        </ul>
-                                        <p class="font-2 text-coming">
-                                            MORE ARE <span class="text-primary">COMING</span> SOON...
-                                        </p>
-                                    </div>
+                                    <a href="{{ route('home') }}" class="item-link">Home</a>
                                 </li>
                                 <li class="menu-item">
-                                    <a href="javascript:void(0)" class="item-link">Shop<i class="icon icon-arrow-angle-down"></i></a>
-                                    <div class="sub-menu mega-menu container-layout-right mega-menu-shop mega-menu-style-2">
-                                        <div class="mega-menu-wrap">
-                                            <div class="wrapper-sub-menu">
-                                                <div class="mega-menu-item">
-                                                    <p class="text-caption menu-heading">SHOP LAYOUT</p>
-                                                    <ul class="menu-list">
-                                           
-                                                    </ul>
-                                                </div>
-                                                <div class="mega-menu-item">
-                                                    <p class="text-caption menu-heading">SHOP LIST</p>
-                                                    <ul class="menu-list">
-                                                      
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                            <div class="wrapper-sub-collection">
-                                                <div class="box_image--V01 h-100 hover-img">
-                                                    <div class="image h-100 img-style">
-                                                        <img src="images/collections/cls-header.jpg" data-src="images/collections/cls-header.jpg"
-                                                            alt="" class="lazyload">
-                                                    </div>
-                                                    <div class="content">
-                                                        <h5 class="box-text fw-medium text-white">
-                                                            <span>Flash Sale</span>
-                                                            <span class="br-line w-22 bg-white d-block"></span>
-                                                            <span>30% OFF</span>
-                                                        </h5>
-                                                        <div class="box-btn">
-                                                            <a href="#" class="tf-btn-line style-white text-uppercase">
-                                                                <span class="text-caption lh-28">Shop Now</span>
-                                                                <i class="icon-arrow-top-right-2 fs-10"></i>
-                                                            </a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    <a href="#shop" class="item-link">Shop</a>
                                 </li>
                                 <li class="menu-item">
-                                    <a href="javascript:void(0)" class="item-link">
-                                        Products
-                                        <i class="icon icon-arrow-angle-down"></i>
-                                    </a>
-                                    <div class="sub-menu mega-menu mega-menu-product">
-                                        <div class="container-layout-right">
-                                            <div class="mega-menu-wrap">
-                                                <div class="wrapper-sub-menu">
-                                                    <div class="mega-menu-item">
-                                                        <p class="text-caption menu-heading">PRODUCT LAYOUT</p>
-                                                        <ul class="menu-list">
-                                                         
-                                                        </ul>
-                                                    </div>
-                                                    <div class="mega-menu-item">
-                                                        <p class="text-caption menu-heading">PRODUCT DESCRIPTION</p>
-                                                        <ul class="menu-list">
-                                                        
-                                                        </ul>
-                                                    </div>
-                                                    <div class="mega-menu-item">
-                                                        <p class="text-caption menu-heading">PRODUCT DETAILS</p>
-                                                        <ul class="menu-list">
-                                                          
-                                                        </ul>
-                                                    </div>
-                                                    <div class="mega-menu-item">
-                                                        <p class="text-caption menu-heading">PRODUCT FEATURES</p>
-                                                        <ul class="menu-list">
-                                                           
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                                <div class="wrapper-sub-collection">
-                                                    <div class="card_product--V01 type-space-35">
-                                                        <div class="card_product-wrapper aspect-ratio-1">
-                                                            <a href="#" class="product-img">
-                                                                <img src="images/products/product-28.jpg" data-src="images/products/product-28.jpg"
-                                                                    alt="Image Product" class="lazyload img-product">
-                                                                <img src="images/products/product-29.jpg" data-src="images/products/product-29.jpg"
-                                                                    alt="Image Product" class="lazyload img-hover">
-                                                            </a>
-                                                            <ul class="list-product-btn center">
-                                                               
-                                                            </ul>
-                                                        </div>
-                                                        <div class="card_product-info">
-                                                            <a href="#" class="name-product h5 fw-normal link text-line-clamp-2">
-                                                                Engagement Ring in 18k Yellow Gold
-                                                            </a>
-                                                            <div class="price-wrap">
-                                                                <span class="price-new h5">$2,499.00</span>
-                                                                <span class="price-old fw-normal">$2,899.00</span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="card_product--V01 type-space-35">
-                                                        <div class="card_product-wrapper aspect-ratio-1">
-                                                            <a href="#" class="product-img">
-                                                                <img src="images/products/product-20.jpg" data-src="images/products/product-20.jpg"
-                                                                    alt="Image Product" class="lazyload img-product">
-                                                                <img src="images/products/product-21.jpg" data-src="images/products/product-21.jpg"
-                                                                    alt="Image Product" class="lazyload img-hover">
-                                                            </a>
-                                                            <ul class="list-product-btn center">
-                                                               
-                                                            </ul>
-                                                        </div>
-                                                        <div class="card_product-info">
-                                                            <a href="#" class="name-product h5 fw-normal link text-line-clamp-2">
-                                                                Organically Shaped Heart Bangle
-                                                            </a>
-                                                            <div class="price-wrap">
-                                                                <span class="price-new h5">$2,499.00</span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    <a href="#products" class="item-link">Products</a>
                                 </li>
                                 <li class="menu-item">
-                                    <a href="javascript:void(0)" class="item-link">
-                                        Pages
-                                        <i class="icon icon-arrow-angle-down"></i>
-                                    </a>
-                                    <div class="sub-menu mega-menu mega-menu-page container-layout-right mega-menu-style-2">
-                                        <div class="mega-menu-wrap">
-                                            <div class="wrapper-sub-menu">
-                                                <div class="mega-menu-item">
-                                                    <p class="text-caption menu-heading">PAGES</p>
-                                                    <ul class="menu-list">
-                                                    
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                            <div class="wrapper-sub-collection gap-0">
-                                                <div class="box_image--V01 h-100 hover-img">
-                                                    <div class="image h-100 img-style">
-                                                        <img src="images/collections/cls-header-2.jpg" data-src="images/collections/cls-header-2.jpg"
-                                                            alt="" class="lazyload">
-                                                    </div>
-                                                    <div class="content">
-                                                        <h5 class="box-text fw-medium text-white">
-                                                            Most Gifted
-                                                        </h5>
-                                                        <div class="box-btn">
-                                                            <a href="#" class="tf-btn-line style-white text-uppercase">
-                                                                <span class="text-caption lh-28">Shop Now</span>
-                                                                <i class="icon-arrow-top-right-2 fs-10"></i>
-                                                            </a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="box_image--V01 h-100 hover-img">
-                                                    <div class="image h-100 img-style">
-                                                        <img src="images/collections/cls-header-3.jpg" data-src="images/collections/cls-header-3.jpg"
-                                                            alt="" class="lazyload">
-                                                    </div>
-                                                    <div class="content">
-                                                        <h5 class="box-text fw-medium text-white">
-                                                            <span>Flash Sale</span>
-                                                            <span class="br-line w-22 bg-white d-block"></span>
-                                                            <span>30% OFF</span>
-                                                        </h5>
-                                                        <div class="box-btn">
-                                                            <a href="#" class="tf-btn-line style-white text-uppercase">
-                                                                <span class="text-caption lh-28">Shop Now</span>
-                                                                <i class="icon-arrow-top-right-2 fs-10"></i>
-                                                            </a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    <a href="#about" class="item-link">About</a>
                                 </li>
-                                <li class="menu-item position-relative">
-                                    <a href="javascript:void(0)" class="item-link">
-                                        Blogs
-                                        <i class="icon icon-arrow-angle-down"></i>
-                                    </a>
-                                    <div class="sub-menu">
-                                        <div class="mega-menu-item">
-                                            <p class="text-caption menu-heading">BLOGS</p>
-                                            <ul class="menu-list">
-                                              
-                                            </ul>
-                                        </div>
-                                    </div>
+                                <li class="menu-item">
+                                    <a href="#blog" class="item-link">Blog</a>
                                 </li>
                             </ul>
                         </nav>
                     </div>
                     <div class="col-xl-2 col-md-4 col-6">
-                        <a href="home-4.html" class="logo-site justify-content-center w-100">
-                            <img src="images/logo/logo.svg" alt="" class="logo-black">
-                            <img src="images/logo/logo-white.svg" alt="" class="logo-white">
+                        <a href="{{ route('home') }}" class="logo-site justify-content-center w-100">
+                            <img src="{{ asset('images/logo/logo.svg') }}" alt="" class="logo-black">
+                            <img src="{{ asset('images/logo/logo-white.svg') }}" alt="" class="logo-white">
                         </a>
                     </div>
                     <div class="col-xl-5 col-md-4 col-3">
                         <div class="header-right justify-content-end align-items-center">
-                            <form class="form-search style-radius style-white d-none d-xl-block">
+                            <form class="form-search style-radius style-white d-none d-xl-block" action="{{ route('home') }}" method="GET">
                                 <fieldset>
-                                    <input type="text" placeholder="Search for anything..." class="bg-transparent" name="text" tabindex="0" value=""
-                                        aria-required="true" required>
+                                    <input type="text" placeholder="Search for anything..." class="bg-transparent" name="search" tabindex="0" value=""
+                                        aria-required="true">
                                 </fieldset>
                                 <button type="submit" class="link"><i class="icon icon-search"></i></button>
                             </form>
@@ -356,17 +198,17 @@
                                     </a>
                                 </li>
                                 <li class="d-none d-md-inline-flex">
-                                    <a href="#log" data-bs-toggle="modal" class="nav-icon-item text-black link">
+                                    <a href="{{ route('admin.login') }}" class="nav-icon-item text-black link">
                                         <i class="icon icon-user"></i>
                                     </a>
                                 </li>
                                 <li class="d-none d-md-inline-flex">
-                                    <a href="#" class="nav-icon-item text-black link">
+                                    <a href="#wishlist" class="nav-icon-item text-black link">
                                         <i class="icon icon-hearth"></i>
                                     </a>
                                 </li>
                                 <li class="d-inline-flex">
-                                    <a href="#shoppingCart" data-bs-toggle="offcanvas" class="nav-icon-item text-black link">
+                                    <a href="#cart" class="nav-icon-item text-black link">
                                         <i class="icon icon-cart"></i>
                                         <span class="count-notice"></span>
                                     </a>
@@ -377,40 +219,8 @@
                 </div>
             </div>
         
-    @if($categories->isNotEmpty())
-    <!-- Category Strip -->
-    <section class="cat-strip py-2">
-      <style>
-        .cat-strip { border-bottom: 1px solid rgba(0,0,0,0.06); background:#fff; }
-        .cat-strip .cat-item { text-align:center; width:auto; }
-        .cat-strip .cat-circle { width:78px; height:78px; border-radius:50%; padding:3px; border:2px solid #f3a6b8; display:inline-flex; align-items:center; justify-content:center; overflow:hidden; background:#fff; }
-        .cat-strip .cat-circle img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
-        .cat-strip .cat-name { margin-top:6px; font-size:12px; line-height:1.2; color:#333; white-space:nowrap; }
-        @media (min-width: 992px) { .cat-strip .cat-circle{ width:86px; height:86px; } .cat-strip .cat-name{ font-size:13px; } }
-      
-/* nav link gold color inside header */
-.tf-header .box-navigation .item-link{ color:#d4a95f !important; }
-.tf-header .box-navigation .menu-item.active > .item-link,
-.tf-header .box-navigation .item-link:hover{ color:#c0924a !important; }
-.tf-header .box-navigation .item-link i{ color: currentColor; }</style>
-      <div class="container">
-        <div dir="ltr" class="swiper tf-swiper" data-preview="10" data-tablet="7" data-mobile="5" data-mobile-sm="4" data-space="14" data-pagination="0">
-          <div class="swiper-wrapper">
-            @foreach($categories as $category)
-            <a class="swiper-slide cat-item" href="{{ $category->link_url ?? '#' }}">
-                <div class="cat-circle">
-                    <img src="{{ $category->image_path }}" alt="{{ $category->label }}">
-                </div>
-                <div class="cat-name">{{ $category->label }}</div>
-            </a>
-            @endforeach
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- /Category Strip -->
-    @endif
-</header>
+          
+        </header>
         <!-- /Header -->
         
 <!-- Banner Home -->
@@ -418,7 +228,7 @@
             <div class="slider_wrap type-2">
                 @if($hero)
                 <div class="sld-image">
-                    <img src="{{ $hero->background_image ?? 'images/slider/slider-6.jpg' }}" data-src="{{ $hero->background_image ?? 'images/slider/slider-6.jpg' }}" alt="" class="lazyload">
+                    <img src="{{ $hero->background_image ?? asset('images/slider/slider-6.jpg') }}" data-src="{{ $hero->background_image ?? asset('images/slider/slider-6.jpg') }}" alt="" class="lazyload">
                 </div>
                 <div class="sld-content-2">
                     <div class="container">
@@ -461,7 +271,7 @@
                 @endif
                 @else
                 <div class="sld-image">
-                    <img src="images/slider/slider-6.jpg" data-src="images/slider/slider-6.jpg" alt="" class="lazyload">
+                    <img src="{{ asset('images/slider/slider-6.jpg') }}" data-src="{{ asset('images/slider/slider-6.jpg') }}" alt="" class="lazyload">
                 </div>
                 <div class="sld-content-2">
                     <div class="container">
@@ -495,7 +305,7 @@
                     </div>
                 </div>
                 <div class="sld-img-item d-none d-xxl-block">
-                    <img src="images/slider/img-item.jpg" data-src="images/slider/img-item.jpg" alt="Image" class="lazyload">
+                    <img src="{{ asset('images/slider/img-item.jpg') }}" data-src="{{ asset('images/slider/img-item.jpg') }}" alt="Image" class="lazyload">
                 </div>
                 @endif
             </div>
@@ -511,7 +321,7 @@
                         <div class="swiper-slide">
                             <div class="promo-circle hover-img">
                                 <div class="image img-style">
-                                    <img src="images/collections/promo-1.jpg" data-src="images/collections/promo-1.jpg" alt="" class="lazyload">
+                                    <img src="{{ asset('images/collections/promo-1.jpg') }}" data-src="{{ asset('images/collections/promo-1.jpg') }}" alt="" class="lazyload">
                                 </div>
                                 <h3 class="title">
                                     <a href="#" class="text-primary-3">
@@ -532,7 +342,7 @@
                         <div class="swiper-slide">
                             <div class="promo-circle hover-img">
                                 <div class="image img-style">
-                                    <img src="images/collections/promo-2.jpg" data-src="images/collections/promo-2.jpg" alt="" class="lazyload">
+                                    <img src="{{ asset('images/collections/promo-2.jpg') }}" data-src="{{ asset('images/collections/promo-2.jpg') }}" alt="" class="lazyload">
                                 </div>
                                 <h3 class="title">
                                     <a href="#" class="text-primary-3">
@@ -552,7 +362,7 @@
                         <div class="swiper-slide">
                             <div class="promo-circle hover-img">
                                 <div class="image img-style">
-                                    <img src="images/collections/promo-3.jpg" data-src="images/collections/promo-3.jpg" alt="" class="lazyload">
+                                    <img src="{{ asset('images/collections/promo-3.jpg') }}" data-src="{{ asset('images/collections/promo-3.jpg') }}" alt="" class="lazyload">
                                 </div>
                                 <h3 class="title">
                                     <a href="#" class="text-primary-3">
@@ -705,9 +515,9 @@
                                         <div class="card_product--V01 type-space-35">
                                             <div class="card_product-wrapper">
                                                 <a href="#" class="product-img">
-                                                    <img src="images/products/product-39.jpg" data-src="images/products/product-39.jpg"
+                                                    <img src="{{ asset('images/products/product-39.jpg') }}" data-src="{{ asset('images/products/product-39.jpg') }}"
                                                         alt="Image Product" class="lazyload img-product">
-                                                    <img src="images/products/product-40.jpg" data-src="images/products/product-40.jpg"
+                                                    <img src="{{ asset('images/products/product-40.jpg') }}" data-src="{{ asset('images/products/product-40.jpg') }}"
                                                         alt="Image Product" class="lazyload img-hover">
                                                 </a>
                                                 <ul class="list-product-btn">
@@ -764,9 +574,9 @@
                                         <div class="card_product--V01 out-of-stock type-space-35">
                                             <div class="card_product-wrapper">
                                                 <a href="#" class="product-img">
-                                                    <img src="images/products/product-45.jpg" data-src="images/products/product-45.jpg"
+                                                    <img src="{{ asset('images/products/product-45.jpg') }}" data-src="{{ asset('images/products/product-45.jpg') }}"
                                                         alt="Image Product" class="lazyload img-product">
-                                                    <img src="images/products/product-46.jpg" data-src="images/products/product-46.jpg"
+                                                    <img src="{{ asset('images/products/product-46.jpg') }}" data-src="{{ asset('images/products/product-46.jpg') }}"
                                                         alt="Image Product" class="lazyload img-hover">
                                                 </a>
                                                 <a href="#unavailable" data-bs-toggle="modal"
@@ -790,9 +600,9 @@
                                         <div class="card_product--V01 type-space-35">
                                             <div class="card_product-wrapper">
                                                 <a href="#" class="product-img">
-                                                    <img src="images/products/product-41.jpg" data-src="images/products/product-41.jpg"
+                                                    <img src="{{ asset('images/products/product-41.jpg') }}" data-src="{{ asset('images/products/product-41.jpg') }}"
                                                         alt="Image Product" class="lazyload img-product">
-                                                    <img src="images/products/product-42.jpg" data-src="images/products/product-42.jpg"
+                                                    <img src="{{ asset('images/products/product-42.jpg') }}" data-src="{{ asset('images/products/product-42.jpg') }}"
                                                         alt="Image Product" class="lazyload img-hover">
                                                 </a>
                                                 <ul class="list-product-btn">
@@ -850,9 +660,9 @@
                                         <div class="card_product--V01 type-space-35">
                                             <div class="card_product-wrapper">
                                                 <a href="#" class="product-img">
-                                                    <img src="images/products/product-43.jpg" data-src="images/products/product-43.jpg"
+                                                    <img src="{{ asset('images/products/product-43.jpg') }}" data-src="{{ asset('images/products/product-43.jpg') }}"
                                                         alt="Image Product" class="lazyload img-product">
-                                                    <img src="images/products/product-44.jpg" data-src="images/products/product-44.jpg"
+                                                    <img src="{{ asset('images/products/product-44.jpg') }}" data-src="{{ asset('images/products/product-44.jpg') }}"
                                                         alt="Image Product" class="lazyload img-hover">
                                                 </a>
                                                 <ul class="list-product-btn">
@@ -927,9 +737,9 @@
                                         <div class="card_product--V01 type-space-35">
                                             <div class="card_product-wrapper">
                                                 <a href="#" class="product-img">
-                                                    <img src="images/products/product-39.jpg" data-src="images/products/product-39.jpg"
+                                                    <img src="{{ asset('images/products/product-39.jpg') }}" data-src="{{ asset('images/products/product-39.jpg') }}"
                                                         alt="Image Product" class="lazyload img-product">
-                                                    <img src="images/products/product-40.jpg" data-src="images/products/product-40.jpg"
+                                                    <img src="{{ asset('images/products/product-40.jpg') }}" data-src="{{ asset('images/products/product-40.jpg') }}"
                                                         alt="Image Product" class="lazyload img-hover">
                                                 </a>
                                                 <ul class="list-product-btn">
@@ -1003,9 +813,9 @@
                                         <div class="card_product--V01 type-space-35">
                                             <div class="card_product-wrapper">
                                                 <a href="#" class="product-img">
-                                                    <img src="images/products/product-41.jpg" data-src="images/products/product-41.jpg"
+                                                    <img src="{{ asset('images/products/product-41.jpg') }}" data-src="{{ asset('images/products/product-41.jpg') }}"
                                                         alt="Image Product" class="lazyload img-product">
-                                                    <img src="images/products/product-42.jpg" data-src="images/products/product-42.jpg"
+                                                    <img src="{{ asset('images/products/product-42.jpg') }}" data-src="{{ asset('images/products/product-42.jpg') }}"
                                                         alt="Image Product" class="lazyload img-hover">
                                                 </a>
                                                 <ul class="list-product-btn">
@@ -1063,9 +873,9 @@
                                         <div class="card_product--V01 type-space-35">
                                             <div class="card_product-wrapper">
                                                 <a href="#" class="product-img">
-                                                    <img src="images/products/product-39.jpg" data-src="images/products/product-39.jpg"
+                                                    <img src="{{ asset('images/products/product-39.jpg') }}" data-src="{{ asset('images/products/product-39.jpg') }}"
                                                         alt="Image Product" class="lazyload img-product">
-                                                    <img src="images/products/product-40.jpg" data-src="images/products/product-40.jpg"
+                                                    <img src="{{ asset('images/products/product-40.jpg') }}" data-src="{{ asset('images/products/product-40.jpg') }}"
                                                         alt="Image Product" class="lazyload img-hover">
                                                 </a>
                                                 <ul class="list-product-btn">
@@ -1123,9 +933,9 @@
                                         <div class="card_product--V01 type-space-35">
                                             <div class="card_product-wrapper">
                                                 <a href="#" class="product-img">
-                                                    <img src="images/products/product-43.jpg" data-src="images/products/product-43.jpg"
+                                                    <img src="{{ asset('images/products/product-43.jpg') }}" data-src="{{ asset('images/products/product-43.jpg') }}"
                                                         alt="Image Product" class="lazyload img-product">
-                                                    <img src="images/products/product-44.jpg" data-src="images/products/product-44.jpg"
+                                                    <img src="{{ asset('images/products/product-44.jpg') }}" data-src="{{ asset('images/products/product-44.jpg') }}"
                                                         alt="Image Product" class="lazyload img-hover">
                                                 </a>
                                                 <ul class="list-product-btn">
@@ -1199,9 +1009,9 @@
                                         <div class="card_product--V01 out-of-stock type-space-35">
                                             <div class="card_product-wrapper">
                                                 <a href="#" class="product-img">
-                                                    <img src="images/products/product-45.jpg" data-src="images/products/product-45.jpg"
+                                                    <img src="{{ asset('images/products/product-45.jpg') }}" data-src="{{ asset('images/products/product-45.jpg') }}"
                                                         alt="Image Product" class="lazyload img-product">
-                                                    <img src="images/products/product-46.jpg" data-src="images/products/product-46.jpg"
+                                                    <img src="{{ asset('images/products/product-46.jpg') }}" data-src="{{ asset('images/products/product-46.jpg') }}"
                                                         alt="Image Product" class="lazyload img-hover">
                                                 </a>
                                                 <a href="#unavailable" data-bs-toggle="modal"
@@ -1225,9 +1035,9 @@
                                         <div class="card_product--V01 type-space-35">
                                             <div class="card_product-wrapper">
                                                 <a href="#" class="product-img">
-                                                    <img src="images/products/product-39.jpg" data-src="images/products/product-39.jpg"
+                                                    <img src="{{ asset('images/products/product-39.jpg') }}" data-src="{{ asset('images/products/product-39.jpg') }}"
                                                         alt="Image Product" class="lazyload img-product">
-                                                    <img src="images/products/product-40.jpg" data-src="images/products/product-40.jpg"
+                                                    <img src="{{ asset('images/products/product-40.jpg') }}" data-src="{{ asset('images/products/product-40.jpg') }}"
                                                         alt="Image Product" class="lazyload img-hover">
                                                 </a>
                                                 <ul class="list-product-btn">
@@ -1316,7 +1126,7 @@
                 <div class="container">
                     <div class="banner_V03 hover-img4">
                         <div class="bn-image img-style4">
-                            <img src="images/banner/banner-5.jpg" data-src="images/banner/banner-5.jpg" alt="" class="lazyload">
+                            <img src="{{ asset('images/banner/banner-5.jpg') }}" data-src="{{ asset('images/banner/banner-5.jpg') }}" alt="" class="lazyload">
                         </div>
                         <div class="bn-content wow fadeInUp">
                             <h1 class="fw-normal">
@@ -1353,7 +1163,7 @@
                         </a>
                     </div>
                     <div class="bn-image img-style4">
-                        <img src="images/banner/banner-6.jpg" data-src="images/banner/banner-6.jpg" alt="" class="lazyload">
+                        <img src="{{ asset('images/banner/banner-6.jpg') }}" data-src="{{ asset('images/banner/banner-6.jpg') }}" alt="" class="lazyload">
                     </div>
                 </div>
             </div>
@@ -1402,7 +1212,7 @@
                                 <div class="cls-content">
                                     <div class="box-product">
                                         <div class="img-product">
-                                            <img src="images/products/product-66.jpg" alt="images/products/product-66.jpg">
+                                            <img src="{{ asset('images/products/product-66.jpg') }}" alt="images/products/product-66.jpg">
                                         </div>
                                         <div class="info-product">
                                             <a href="#" class="name h5 fw-normal link text-white text-line-clamp-2">
@@ -1431,7 +1241,7 @@
                                 <div class="cls-content">
                                     <div class="box-product">
                                         <div class="img-product">
-                                            <img src="images/products/product-67.jpg" alt="images/products/product-67.jpg">
+                                            <img src="{{ asset('images/products/product-67.jpg') }}" alt="images/products/product-67.jpg">
                                         </div>
                                         <div class="info-product">
                                             <a href="#" class="name h5 fw-normal link text-white text-line-clamp-2">
@@ -1460,7 +1270,7 @@
                                 <div class="cls-content">
                                     <div class="box-product">
                                         <div class="img-product">
-                                            <img src="images/products/product-68.jpg" alt="images/products/product-68.jpg">
+                                            <img src="{{ asset('images/products/product-68.jpg') }}" alt="images/products/product-68.jpg">
                                         </div>
                                         <div class="info-product">
                                             <a href="#" class="name h5 fw-normal link text-white text-line-clamp-2">
@@ -1497,13 +1307,13 @@
                                     <div class="swiper-slide">
                                         <div class="card_product--V03 style_2 hover-img">
                                             <div class="card_product-wrapper img-style">
-                                                <img src="images/testimonial/tes-4.jpg" data-src="images/testimonial/tes-4.jpg" alt=""
+                                                <img src="{{ asset('images/testimonial/tes-4.jpg') }}" data-src="{{ asset('images/testimonial/tes-4.jpg') }}" alt=""
                                                     class="lazyload">
                                             </div>
                                             <div class="card_product-info">
                                                 <div class="infor">
                                                     <a href="#" class="img-prd">
-                                                        <img src="images/products/product-53.jpg" data-src="images/products/product-53.jpg" alt=""
+                                                        <img src="{{ asset('images/products/product-53.jpg') }}" data-src="{{ asset('images/products/product-53.jpg') }}" alt=""
                                                             class="lazyload">
                                                     </a>
                                                     <div class="info-product">
@@ -1526,13 +1336,13 @@
                                     <div class="swiper-slide">
                                         <div class="card_product--V03 style_2 hover-img">
                                             <div class="card_product-wrapper img-style">
-                                                <img src="images/testimonial/tes-5.jpg" data-src="images/testimonial/tes-5.jpg" alt=""
+                                                <img src="{{ asset('images/testimonial/tes-5.jpg') }}" data-src="{{ asset('images/testimonial/tes-5.jpg') }}" alt=""
                                                     class="lazyload">
                                             </div>
                                             <div class="card_product-info">
                                                 <div class="infor">
                                                     <a href="#" class="img-prd">
-                                                        <img src="images/products/product-52.jpg" data-src="images/products/product-52.jpg" alt=""
+                                                        <img src="{{ asset('images/products/product-52.jpg') }}" data-src="{{ asset('images/products/product-52.jpg') }}" alt=""
                                                             class="lazyload">
                                                     </a>
                                                     <div class="info-product">
@@ -1579,7 +1389,7 @@
                                             <span class="br-line"></span>
                                             <div class="tes-author">
                                                 <div class="avatar">
-                                                    <img src="images/avatar/avt-1.jpg" alt="" class="">
+                                                    <img src="{{ asset('images/avatar/avt-1.jpg') }}" alt="" class="">
                                                 </div>
                                                 <a href="#" class="fw-medium text-uppercase link">patrick john</a>
                                             </div>
@@ -1607,7 +1417,7 @@
                                             <span class="br-line"></span>
                                             <div class="tes-author">
                                                 <div class="avatar">
-                                                    <img src="images/avatar/avt-2.jpg" alt="" class="">
+                                                    <img src="{{ asset('images/avatar/avt-2.jpg') }}" alt="" class="">
                                                 </div>
                                                 <a href="#" class="fw-medium text-uppercase link">Emily Tran</a>
                                             </div>
@@ -1630,7 +1440,7 @@
             <div class="tf-grid-layout md-col-2 xl-col-3 gap-0">
                 <div class="gallery-V01 wow fadeInUp">
                     <a href="#" class="image">
-                        <img src="images/gallery/gallery-1.jpg" data-src="images/gallery/gallery-1.jpg" alt="" class="lazyload">
+                        <img src="{{ asset('images/gallery/gallery-1.jpg') }}" data-src="{{ asset('images/gallery/gallery-1.jpg') }}" alt="" class="lazyload">
                     </a>
                     <div class="content">
                         <div class="wrap-name">
@@ -1647,7 +1457,7 @@
                 </div>
                 <div class="gallery-V01 wow fadeInUp">
                     <a href="#" class="image">
-                        <img src="images/gallery/gallery-2.jpg" data-src="images/gallery/gallery-2.jpg" alt="" class="lazyload">
+                        <img src="{{ asset('images/gallery/gallery-2.jpg') }}" data-src="{{ asset('images/gallery/gallery-2.jpg') }}" alt="" class="lazyload">
                     </a>
                     <div class="content">
                         <div class="wrap-name">
@@ -1664,7 +1474,7 @@
                 </div>
                 <div class="gallery-V01 wow fadeInUp">
                     <a href="#" class="image">
-                        <img src="images/gallery/gallery-3.jpg" data-src="images/gallery/gallery-3.jpg" alt="" class="lazyload">
+                        <img src="{{ asset('images/gallery/gallery-3.jpg') }}" data-src="{{ asset('images/gallery/gallery-3.jpg') }}" alt="" class="lazyload">
                     </a>
                     <div class="content">
                         <div class="wrap-name">
@@ -1681,7 +1491,7 @@
                 </div>
                 <div class="gallery-V01 wow fadeInUp">
                     <a href="#" class="image">
-                        <img src="images/gallery/gallery-4.jpg" data-src="images/gallery/gallery-4.jpg" alt="" class="lazyload">
+                        <img src="{{ asset('images/gallery/gallery-4.jpg') }}" data-src="{{ asset('images/gallery/gallery-4.jpg') }}" alt="" class="lazyload">
                     </a>
                     <div class="content">
                         <div class="wrap-name">
@@ -1698,7 +1508,7 @@
                 </div>
                 <div class="gallery-V01 wow fadeInUp">
                     <a href="#" class="image">
-                        <img src="images/gallery/gallery-5.jpg" data-src="images/gallery/gallery-5.jpg" alt="" class="lazyload">
+                        <img src="{{ asset('images/gallery/gallery-5.jpg') }}" data-src="{{ asset('images/gallery/gallery-5.jpg') }}" alt="" class="lazyload">
                     </a>
                     <div class="content">
                         <div class="wrap-name">
@@ -1715,7 +1525,7 @@
                 </div>
                 <div class="gallery-V01 wow fadeInUp">
                     <a href="#" class="image">
-                        <img src="images/gallery/gallery-6.jpg" data-src="images/gallery/gallery-6.jpg" alt="" class="lazyload">
+                        <img src="{{ asset('images/gallery/gallery-6.jpg') }}" data-src="{{ asset('images/gallery/gallery-6.jpg') }}" alt="" class="lazyload">
                     </a>
                     <div class="content">
                         <div class="wrap-name">
@@ -2082,16 +1892,16 @@
                             All Rights Reserved 2025 Jwellery.
                         </p>
                         <ul class="paymend-method-list">
-                            <li><a href="#"><img src="images/payment/am-ex.svg" alt="Paymend Method"></a></li>
-                            <li><a href="#"><img src="images/payment/apple-pay.svg" alt="Paymend Method"></a></li>
-                            <li><a href="#"><img src="images/payment/dinner.svg" alt="Paymend Method"></a></li>
-                            <li><a href="#"><img src="images/payment/discover.svg" alt="Paymend Method"></a></li>
-                            <li><a href="#"><img src="images/payment/gg-pay.svg" alt="Paymend Method"></a></li>
-                            <li><a href="#"><img src="images/payment/master-2.svg" alt="Paymend Method"></a></li>
-                            <li><a href="#"><img src="images/payment/master.svg" alt="Paymend Method"></a></li>
-                            <li><a href="#"><img src="images/payment/shop-pay.svg" alt="Paymend Method"></a></li>
-                            <li><a href="#"><img src="images/payment/unicon-pay.svg" alt="Paymend Method"></a></li>
-                            <li><a href="#"><img src="images/payment/visa.svg" alt="Paymend Method"></a></li>
+                            <li><a href="#"><img src="{{ asset('images/payment/am-ex.svg') }}" alt="Paymend Method"></a></li>
+                            <li><a href="#"><img src="{{ asset('images/payment/apple-pay.svg') }}" alt="Paymend Method"></a></li>
+                            <li><a href="#"><img src="{{ asset('images/payment/dinner.svg') }}" alt="Paymend Method"></a></li>
+                            <li><a href="#"><img src="{{ asset('images/payment/discover.svg') }}" alt="Paymend Method"></a></li>
+                            <li><a href="#"><img src="{{ asset('images/payment/gg-pay.svg') }}" alt="Paymend Method"></a></li>
+                            <li><a href="#"><img src="{{ asset('images/payment/master-2.svg') }}" alt="Paymend Method"></a></li>
+                            <li><a href="#"><img src="{{ asset('images/payment/master.svg') }}" alt="Paymend Method"></a></li>
+                            <li><a href="#"><img src="{{ asset('images/payment/shop-pay.svg') }}" alt="Paymend Method"></a></li>
+                            <li><a href="#"><img src="{{ asset('images/payment/unicon-pay.svg') }}" alt="Paymend Method"></a></li>
+                            <li><a href="#"><img src="{{ asset('images/payment/visa.svg') }}" alt="Paymend Method"></a></li>
                         </ul>
                     </div>
                 </div>
@@ -2606,7 +2416,7 @@
                             <ul class="tf-mini-cart-items">
                                 <li class="tf-mini-cart-item file-delete">
                                     <div class="tf-mini-cart-image">
-                                        <img src="images/products/product-24.jpg" alt="">
+                                        <img src="{{ asset('images/products/product-24.jpg') }}" alt="">
                                     </div>
                                     <div class="tf-mini-cart-info">
                                         <a href="#" class="prd-name link">
@@ -2637,7 +2447,7 @@
                                 </li>
                                 <li class="tf-mini-cart-item file-delete">
                                     <div class="tf-mini-cart-image">
-                                        <img src="images/products/product-26.jpg" alt="">
+                                        <img src="{{ asset('images/products/product-26.jpg') }}" alt="">
                                     </div>
                                     <div class="tf-mini-cart-info">
                                         <a href="#" class="prd-name link">
@@ -2668,7 +2478,7 @@
                                 </li>
                                 <li class="tf-mini-cart-item file-delete">
                                     <div class="tf-mini-cart-image">
-                                        <img src="images/products/product-28.jpg" alt="">
+                                        <img src="{{ asset('images/products/product-28.jpg') }}" alt="">
                                     </div>
                                     <div class="tf-mini-cart-info">
                                         <a href="#" class="prd-name link">
@@ -2902,19 +2712,19 @@
                                 <div class="variant-picker-values">
                                     <div class="hover-tooltip color-btn style-image-square" data-color="gold" data-price="2,499.00">
                                         <span class="check-color">
-                                            <img src="images/products/material/yellow.jpg" alt="">
+                                            <img src="{{ asset('images/products/material/yellow.jpg') }}" alt="">
                                         </span>
                                         <span class="tooltip">Gold</span>
                                     </div>
                                     <div class="hover-tooltip color-btn style-image-square" data-color="rose" data-price="2,499.00">
                                         <span class="check-color">
-                                            <img src="images/products/material/pink.jpg" alt="">
+                                            <img src="{{ asset('images/products/material/pink.jpg') }}" alt="">
                                         </span>
                                         <span class="tooltip">Rose</span>
                                     </div>
                                     <div class="hover-tooltip color-btn style-image-square" data-color="titanium" data-price="2,499.00">
                                         <span class="check-color">
-                                            <img src="images/products/material/gray.jpg" alt="">
+                                            <img src="{{ asset('images/products/material/gray.jpg') }}" alt="">
                                         </span>
                                         <span class="tooltip">Titanium</span>
                                     </div>
@@ -3000,9 +2810,9 @@
                                 <div class="card_product-wrapper aspect-ratio-1">
                                     <span class="remove icon-close"></span>
                                     <a href="#" class="product-img">
-                                        <img src="images/products/product-24.jpg" data-src="images/products/product-24.jpg" alt="Image Product"
+                                        <img src="{{ asset('images/products/product-24.jpg') }}" data-src="{{ asset('images/products/product-24.jpg') }}" alt="Image Product"
                                             class="lazyload img-product">
-                                        <img src="images/products/product-25.jpg" data-src="images/products/product-25.jpg" alt="Image Product"
+                                        <img src="{{ asset('images/products/product-25.jpg') }}" data-src="{{ asset('images/products/product-25.jpg') }}" alt="Image Product"
                                             class="lazyload img-hover">
                                     </a>
                                 </div>
@@ -3020,9 +2830,9 @@
                                 <div class="card_product-wrapper aspect-ratio-1">
                                     <span class="remove icon-close"></span>
                                     <a href="#" class="product-img">
-                                        <img src="images/products/product-26.jpg" data-src="images/products/product-26.jpg" alt="Image Product"
+                                        <img src="{{ asset('images/products/product-26.jpg') }}" data-src="{{ asset('images/products/product-26.jpg') }}" alt="Image Product"
                                             class="lazyload img-product">
-                                        <img src="images/products/product-27.jpg" data-src="images/products/product-27.jpg" alt="Image Product"
+                                        <img src="{{ asset('images/products/product-27.jpg') }}" data-src="{{ asset('images/products/product-27.jpg') }}" alt="Image Product"
                                             class="lazyload img-hover">
                                     </a>
                                 </div>
@@ -3040,9 +2850,9 @@
                                 <div class="card_product-wrapper aspect-ratio-1">
                                     <span class="remove icon-close"></span>
                                     <a href="#" class="product-img">
-                                        <img src="images/products/product-28.jpg" data-src="images/products/product-28.jpg" alt="Image Product"
+                                        <img src="{{ asset('images/products/product-28.jpg') }}" data-src="{{ asset('images/products/product-28.jpg') }}" alt="Image Product"
                                             class="lazyload img-product">
-                                        <img src="images/products/product-29.jpg" data-src="images/products/product-29.jpg" alt="Image Product"
+                                        <img src="{{ asset('images/products/product-29.jpg') }}" data-src="{{ asset('images/products/product-29.jpg') }}" alt="Image Product"
                                             class="lazyload img-hover">
                                     </a>
                                 </div>
@@ -3060,9 +2870,9 @@
                                 <div class="card_product-wrapper aspect-ratio-1">
                                     <span class="remove icon-close"></span>
                                     <a href="#" class="product-img">
-                                        <img src="images/products/product-34.jpg" data-src="images/products/product-34.jpg" alt="Image Product"
+                                        <img src="{{ asset('images/products/product-34.jpg') }}" data-src="{{ asset('images/products/product-34.jpg') }}" alt="Image Product"
                                             class="lazyload img-product">
-                                        <img src="images/products/product-35.jpg" data-src="images/products/product-35.jpg" alt="Image Product"
+                                        <img src="{{ asset('images/products/product-35.jpg') }}" data-src="{{ asset('images/products/product-35.jpg') }}" alt="Image Product"
                                             class="lazyload img-hover">
                                     </a>
                                 </div>
@@ -3099,7 +2909,7 @@
                     <div class="tf-product-info-inner tf-product-info-list mb-0">
                         <div class="tf-product-mini-view">
                             <a href="#" class="prd-image">
-                                <img src="images/products/product-28.jpg" alt="Image Product">
+                                <img src="{{ asset('images/products/product-28.jpg') }}" alt="Image Product">
                             </a>
                             <div class="prd-content">
                                 <a href="#" class="prd-name link h6 fw-normal text-uppercase">
@@ -3121,19 +2931,19 @@
                                 <div class="variant-picker-values">
                                     <div class="hover-tooltip color-btn style-image-square active" data-color="gold" data-price="2,499.00">
                                         <span class="check-color">
-                                            <img src="images/products/material/yellow.jpg" alt="">
+                                            <img src="{{ asset('images/products/material/yellow.jpg') }}" alt="">
                                         </span>
                                         <span class="tooltip">Gold</span>
                                     </div>
                                     <div class="hover-tooltip color-btn style-image-square" data-color="rose" data-price="2,599.00">
                                         <span class="check-color">
-                                            <img src="images/products/material/pink.jpg" alt="">
+                                            <img src="{{ asset('images/products/material/pink.jpg') }}" alt="">
                                         </span>
                                         <span class="tooltip">Rose</span>
                                     </div>
                                     <div class="hover-tooltip color-btn style-image-square" data-color="titanium" data-price="2,699.00">
                                         <span class="check-color">
-                                            <img src="images/products/material/gray.jpg" alt="">
+                                            <img src="{{ asset('images/products/material/gray.jpg') }}" alt="">
                                         </span>
                                         <span class="tooltip">Titanium</span>
                                     </div>
@@ -3213,7 +3023,7 @@
                     <li>3. Select the diameter below to determine your ring size.</li>
                 </ul>
                 <div class="img-chart">
-                    <img src="images/section/resize-chart.png" data-src="images/section/resize-chart.png" alt="" class="lazyload">
+                    <img src="{{ asset('images/section/resize-chart.png') }}" data-src="{{ asset('images/section/resize-chart.png') }}" alt="" class="lazyload">
                 </div>
             </div>
             <div class="tf-table-res-df">
@@ -3320,7 +3130,7 @@
                                 <li>
                                     <div class="tf-product-mini-view">
                                         <a href="#" class="prd-image">
-                                            <img src="images/products/product-28.jpg" alt="">
+                                            <img src="{{ asset('images/products/product-28.jpg') }}" alt="">
                                         </a>
                                         <div class="prd-content">
                                             <a href="#" class="prd-name link text-uppercase">
@@ -3336,7 +3146,7 @@
                                 <li>
                                     <div class="tf-product-mini-view">
                                         <a href="#" class="prd-image">
-                                            <img src="images/products/product-32.jpg" alt="">
+                                            <img src="{{ asset('images/products/product-32.jpg') }}" alt="">
                                         </a>
                                         <div class="prd-content">
                                             <a href="#" class="prd-name link text-uppercase">
@@ -3431,20 +3241,30 @@
     </div>
     <!-- /Unavailable -->
     <!-- Javascript -->
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/jquery.min.js"></script>
-    <script src="js/swiper-bundle.min.js"></script>
-    <script src="js/carousel.js"></script>
-    <script src="js/bootstrap-select.min.js"></script>
-    <script src="js/lazysize.min.js"></script>
-    <script src="js/count-down.js"></script>
-    <script src="js/wow.min.js"></script>
-    <script src="js/infinityslide.js"></script>
-    <script src="js/gsap.min.js"></script>
-    <script src="js/ScrollTrigger.min.js"></script>
-    <script src="js/SplitText.min.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/sibforms.js" defer></script>
+    <script src="{{ asset('js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('js/jquery.min.js') }}"></script>
+    <script src="{{ asset('js/swiper-bundle.min.js') }}"></script>
+    <script src="{{ asset('js/carousel.js') }}"></script>
+    <script src="{{ asset('js/bootstrap-select.min.js') }}"></script>
+    <script src="{{ asset('js/lazysize.min.js') }}"></script>
+    <script src="{{ asset('js/count-down.js') }}"></script>
+    <script src="{{ asset('js/wow.min.js') }}"></script>
+    <script src="{{ asset('js/infinityslide.js') }}"></script>
+    <script src="{{ asset('js/gsap.min.js') }}"></script>
+    <script src="{{ asset('js/ScrollTrigger.min.js') }}"></script>
+    <script src="{{ asset('js/SplitText.min.js') }}"></script>
+    <script src="{{ asset('js/main.js') }}"></script>
+    <script src="{{ asset('js/sibforms.js') }}" defer></script>
+    <script>
+        // Ensure jQuery is loaded before main.js runs
+        $(document).ready(function() {
+            console.log('jQuery and main.js loaded successfully');
+            // Re-initialize any components if needed
+            if (typeof $.fn.dropdownSelect === 'function') {
+                $('.tf-dropdown-select').selectpicker();
+            }
+        });
+    </script>
     <script>
         window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code';
         window.LOCALE = 'en';
@@ -3503,18 +3323,27 @@
         const nextBtn = overlay.querySelector('.cat-stories-next');
         const closeBtn = overlay.querySelector('.cat-stories-close');
 
-        // Category -> media list
-        const catStories = {
-          'New Arrivals': ['images/collections/promo-1.jpg','images/products/product-39.jpg','images/products/product-40.jpg'],
-          'Best Sellers': ['images/collections/promo-2.jpg','images/products/product-28.jpg','images/products/product-29.jpg'],
-          'Earrings': ['images/products/product-41.jpg','images/products/product-42.jpg','images/collections/promo-3.jpg'],
-          'Jewelry Sets': ['images/products/product-29.jpg','images/products/product-20.jpg'],
-          'Wristwear': ['images/slider/img-item.jpg','images/collections/cls-header.jpg'],
-          'Necklace': ['images/products/product-21.jpg','images/products/product-39.jpg'],
-          'Rings': ['images/products/product-39.jpg','images/products/product-41.jpg'],
-          '925 Silver': ['images/collections/promo-3.jpg','images/products/product-20.jpg'],
-          'Vintage': ['images/collections/promo-2.jpg','images/products/product-28.jpg'],
-          'Western': ['images/collections/promo-1.jpg','images/products/product-21.jpg']
+        // Dynamic categories from database
+        const categories = @json($categories->map(function($cat) {
+            return [
+                'label' => $cat->label,
+                'image' => $cat->image_path,
+                'link' => $cat->link_url ?? '#'
+            ];
+        })->toArray());
+
+        // Default fallback images for each category
+        const defaultCategoryImages = {
+          'New Arrivals': ['{{ asset("images/collections/promo-1.jpg") }}','{{ asset("images/products/product-39.jpg") }}','{{ asset("images/products/product-40.jpg") }}'],
+          'Best Sellers': ['{{ asset("images/collections/promo-2.jpg") }}','{{ asset("images/products/product-28.jpg") }}','{{ asset("images/products/product-29.jpg") }}'],
+          'Earrings': ['{{ asset("images/products/product-41.jpg") }}','{{ asset("images/products/product-42.jpg") }}','{{ asset("images/collections/promo-3.jpg") }}'],
+          'Jewelry Sets': ['{{ asset("images/products/product-29.jpg") }}','{{ asset("images/products/product-20.jpg") }}'],
+          'Wristwear': ['{{ asset("images/slider/img-item.jpg") }}','{{ asset("images/collections/cls-header.jpg") }}'],
+          'Necklace': ['{{ asset("images/products/product-21.jpg") }}','{{ asset("images/products/product-39.jpg") }}'],
+          'Rings': ['{{ asset("images/products/product-39.jpg") }}','{{ asset("images/products/product-41.jpg") }}'],
+          '925 Silver': ['{{ asset("images/collections/promo-3.jpg") }}','{{ asset("images/products/product-20.jpg") }}'],
+          'Vintage': ['{{ asset("images/collections/promo-2.jpg") }}','{{ asset("images/products/product-28.jpg") }}'],
+          'Western': ['{{ asset("images/collections/promo-1.jpg") }}','{{ asset("images/products/product-21.jpg") }}']
         };
 
         function buildSlides(urls){

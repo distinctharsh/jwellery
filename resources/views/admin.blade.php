@@ -5,18 +5,18 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <title>Admin Panel | Harsh Jewellery</title>
+    <title>Admin Panel | Jewellery</title>
     <base href="{{ asset('/') }}">
 
     <!-- Fonts & Icons -->
-    <link rel="stylesheet" href="fonts/fonts.css" />
-    <link rel="stylesheet" href="icon/icomoon/style.css" />
+    <link rel="stylesheet" href="{{ asset('fonts/fonts.css') }}" />
+    <link rel="stylesheet" href="{{ asset('icon/icomoon/style.css') }}" />
 
     <!-- Core Styles -->
-    <link rel="stylesheet" href="css/bootstrap.min.css" />
-    <link rel="stylesheet" href="css/animate.css" />
-    <link rel="stylesheet" href="css/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/animate.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/swiper-bundle.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/styles.css') }}" />
 
     <style>
         :root {
@@ -368,7 +368,7 @@
         <aside class="admin-sidebar">
             <div class="logo">
                 <span class="icon icon-diamond"></span>
-                Harsh Admin
+                Admin
             </div>
             <nav>
                 <ul>
@@ -408,7 +408,7 @@
             <div class="admin-topbar">
                 <div class="greeting">
                     <p class="text-uppercase text-muted mb-1">Admin Control</p>
-                    <h2>Welcome back, Harsh!</h2>
+                    <h2>Welcome back!</h2>
                     <p class="text-muted mb-0">Track sales, manage products, and respond to customers in one place.</p>
                 </div>
                 <div class="actions">
@@ -1041,8 +1041,11 @@
     </div>
 
     <!-- Scripts -->
-    <script src="js/jquery.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
+    <script src="{{ asset('js/jquery.min.js') }}"></script>
+    <script src="{{ asset('js/bootstrap.min.js') }}"></script>
+    <script>
+        window.assetUrl = "{{ asset('') }}";
+    </script>
     <script>
         $(function () {
             const $filterButtons = $(".order-filter .btn");
@@ -1083,11 +1086,11 @@
             };
 
             let categories = [
-                { id: 1, label: "New Arrivals", image: "images/products/product-20.jpg", link: "#" },
-                { id: 2, label: "Best Sellers", image: "images/products/product-28.jpg", link: "#" },
-                { id: 3, label: "Earrings", image: "images/products/product-41.jpg", link: "#" },
-                { id: 4, label: "Jewelry Sets", image: "images/products/product-29.jpg", link: "#" },
-                { id: 5, label: "Wristwear", image: "images/products/product-21.jpg", link: "#" },
+                { id: 1, label: "New Arrivals", image: window.assetUrl + "images/products/product-20.jpg", link: "#" },
+                { id: 2, label: "Best Sellers", image: window.assetUrl + "images/products/product-28.jpg", link: "#" },
+                { id: 3, label: "Earrings", image: window.assetUrl + "images/products/product-41.jpg", link: "#" },
+                { id: 4, label: "Jewelry Sets", image: window.assetUrl + "images/products/product-29.jpg", link: "#" },
+                { id: 5, label: "Wristwear", image: window.assetUrl + "images/products/product-21.jpg", link: "#" },
             ];
 
             let bestSellers = [
@@ -1096,8 +1099,8 @@
                     title: "Emerald-cut Halo Engagement Ring",
                     price: 3370,
                     badge: "NEW IN",
-                    image: "images/products/product-39.jpg",
-                    hover_image: "images/products/product-40.jpg",
+                    image: window.assetUrl + "images/products/product-39.jpg",
+                    hover_image: window.assetUrl + "images/products/product-40.jpg",
                     url: "#",
                 },
                 {
@@ -1105,8 +1108,8 @@
                     title: "Small Earrings In Gold with Diamond",
                     price: 3370,
                     badge: "30% OFF",
-                    image: "images/products/product-41.jpg",
-                    hover_image: "images/products/product-42.jpg",
+                    image: window.assetUrl + "images/products/product-41.jpg",
+                    hover_image: window.assetUrl + "images/products/product-42.jpg",
                     url: "#",
                 },
             ];
@@ -1291,7 +1294,7 @@
 
             $("#add-category").on("click", () => {
                 const nextId = categories.length ? Math.max(...categories.map((c) => c.id)) + 1 : 1;
-                categories.push({ id: nextId, label: "New Category", image: "images/collections/promo-1.jpg", link: "#" });
+                categories.push({ id: nextId, label: "New Category", image: window.assetUrl + "images/collections/promo-1.jpg", link: "#" });
                 renderCategories();
                 updatePayload();
             });
@@ -1303,8 +1306,8 @@
                     title: "New Product",
                     price: 0,
                     badge: "NEW",
-                    image: "images/products/product-20.jpg",
-                    hover_image: "images/products/product-21.jpg",
+                    image: window.assetUrl + "images/products/product-20.jpg",
+                    hover_image: window.assetUrl + "images/products/product-21.jpg",
                     url: "#",
                 });
                 renderBestSellers();

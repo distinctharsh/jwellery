@@ -2149,8 +2149,8 @@ header.header-sticky {
   background-color: var(--white);
 }
 .header-absolute-2:not(.header-sticky) .form-search input {
-  border-color: var(--white);
-  color: var(--white);
+  border-color: #d4a95f !important;
+  color: #fff;
 }
 .header-absolute-2:not(.header-sticky) .form-search input:focus {
   border-color: var(--primary);
@@ -2159,7 +2159,7 @@ header.header-sticky {
   color: var(--white);
 }
 .header-absolute-2:not(.header-sticky) .form-search button {
-  color: var(--white) !important;
+  color: #d4a95f !important;
 }
 .header-absolute-2:not(.header-sticky) .form-search button:hover {
   color: var(--primary) !important;
